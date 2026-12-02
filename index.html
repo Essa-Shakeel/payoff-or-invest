@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" style="--accent:#dc2626">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pay Off Debt or Invest? · Free Open-Source Calculator</title>
+<meta name="description" content="Put extra cash on the loan or into the market? Simulate both and see the break-even return.">
+<meta property="og:title" content="Pay Off Debt or Invest?">
+<meta property="og:description" content="Put extra cash on the loan or into the market? Simulate both and see the break-even return.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/payoff-or-invest/">
+<meta property="og:image" content="https://essa-shakeel.github.io/payoff-or-invest/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/payoff-or-invest/assets/og.png">
+<meta name="theme-color" content="#dc2626">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23dc2626'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#20 · Debt</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/payoff-or-invest">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Pay Off Debt or Invest?</h1>
+    <p class="lead">Put extra cash on the loan or into the market? Simulate both and see the break-even return.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <div class="row">
+        <label class="field"><span>Extra cash each month ($)</span><input type="number" name="extra" value="250" min="0" step="any"><small>On top of the regular payment.</small></label>
+        <label class="field"><span>Loan balance ($)</span><input type="number" name="balance" value="18420.55" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Loan interest rate (% a year)</span><input type="number" name="loanPct" value="6.9" min="0" step="any"></label>
+        <label class="field"><span>Regular loan payment ($ a month)</span><input type="number" name="payment" value="410" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Expected return (% a year)</span><input type="number" name="returnPct" value="6" min="0" step="any"></label>
+        <label class="field"><span>Tax drag on returns (points a year)</span><input type="number" name="dragPct" value="0.6" min="0" step="any"><small>Taken off the return, for example tax on a non-registered account.</small></label>
+      </div>
+      <label class="field"><span>Horizon (years)</span><input type="number" name="years" value="10" min="1" max="50" step="1"></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of net worth at each year end for paying off the loan and for investing the extra cash"></canvas></div>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Both paths start with the same cash each month. Path A sends the regular payment plus the extra to the loan until it is gone, then invests the whole amount. Path B sends only the regular payment to the loan and invests the extra from month one. Both paths earn the same return on what they invest.</p>
+    <p>Interest on the loan is <code>balance x rate / 12</code> each month, charged before the payment. Investments grow at <code>return / 12</code> a month, after tax drag is taken off the yearly return. Net worth is invested money minus the loan owed.</p>
+    <p>The break-even return is the yearly return at which both paths finish with the same net worth. It is found by bisection. If your expected return is below the break-even, paying the loan is the better choice.</p>
+    <p>Limits: the return is one steady figure, not a market path, and the tax drag is a flat estimate. The horizon is capped at 50 years. If the regular payment does not cover the monthly interest, the loan never shrinks on Path B and a warning is shown. Figures are editable; verify them for the current year.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/payoff-or-invest">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

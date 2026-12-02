@@ -1,0 +1,14 @@
+{
+  "name": "payoff-or-invest",
+  "version": "1.0.0",
+  "description": "Put extra cash on the loan or into the market? Simulate both and see the break-even return.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/payoff-or-invest/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

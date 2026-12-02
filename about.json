@@ -1,0 +1,12 @@
+{
+  "features": [
+    "Simulates paying off the loan and investing the extra cash, month by month",
+    "Shows net worth for both paths at the end of each year, in a chart and a table",
+    "Finds the break-even return where both paths finish level, by bisection",
+    "Adds an optional tax drag to the expected return",
+    "Warns when the regular payment never covers the monthly interest",
+    "Runs in your browser, with a 50 year horizon cap"
+  ],
+  "how": "Each month, interest `balance x rate / 12` is added to the loan, then the cash is paid. Investments grow at `return / 12` a month. Net worth is invested money minus the loan. The break-even return is the rate where `net worth A = net worth B`, found by bisection.",
+  "topics": ["debt-payoff", "investing", "personal-finance", "break-even", "loan"]
+}
